@@ -1,0 +1,112 @@
+package net.anitusiruk.fryingpansmod.item.custom;
+
+import com.google.common.collect.ImmutableMultimap;
+import com.google.common.collect.Multimap;
+import net.anitusiruk.fryingpansmod.entity.ModEntityType;
+import net.anitusiruk.fryingpansmod.entity.custom.FryingPanProjectileEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TridentItem;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+public class FryingPanItem extends TridentItem {
+    public static final float SHOOT_POWER = 1.0F;
+    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
+    public FryingPanItem(Item.Properties pProperties){
+        super(pProperties);
+
+        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+        builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Tool modifier", 8.0D, AttributeModifier.Operation.ADDITION));
+        builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Tool modifier", (double)-2.9F, AttributeModifier.Operation.ADDITION));
+        this.defaultModifiers = builder.build();
+
+    }
+    public boolean canAttackBlock(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer) {
+        return !pPlayer.isCreative();
+    }
+
+    public UseAnim getUseAnimation(ItemStack pStack) {
+        return UseAnim.SPEAR;
+    }
+
+    public int getUseDuration(ItemStack pStack) {
+        return 72000;
+    }
+    @Override
+    public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pEntityLiving, int pTimeLeft) {
+        if (pEntityLiving instanceof Player player) {
+            int i = this.getUseDuration(pStack) - pTimeLeft;
+            if (i >= 10) {
+                    if (!pLevel.isClientSide) {
+                        // Spawn projectile
+                        ItemStack damagedStack = pStack.copy();       // copy of the item
+                        damagedStack.hurt(1, player.getRandom(), null); // decrease durability on the copy
+
+                        FryingPanProjectileEntity projectile = new FryingPanProjectileEntity(pLevel, player, damagedStack);
+                        projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, SHOOT_POWER, 1.0F);
+
+                        if (!player.getAbilities().instabuild) {
+                            player.getInventory().removeItem(pStack); // remove original stack
+                        }
+
+                        pLevel.addFreshEntity(projectile);
+
+                        pLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
+                                SoundEvents.TRIDENT_THROW, player.getSoundSource(), 1.0F, 1.0F);
+                    }
+
+                    player.awardStat(Stats.ITEM_USED.get(this));
+
+
+                }
+            }
+        }
+        public boolean hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
+        pStack.hurtAndBreak(1, pAttacker, (p_43414_) -> {
+            p_43414_.broadcastBreakEvent(EquipmentSlot.MAINHAND);
+        });
+        return true;
+    }
+
+    public boolean mineBlock(ItemStack pStack, Level pLevel, BlockState pState, BlockPos pPos, LivingEntity pEntityLiving) {
+        if ((double)pState.getDestroySpeed(pLevel, pPos) != 0.0D) {
+            pStack.hurtAndBreak(2, pEntityLiving, (p_43385_) -> {
+                p_43385_.broadcastBreakEvent(EquipmentSlot.MAINHAND);
+            });
+        }
+
+        return true;
+    }
+    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot pEquipmentSlot) {
+        return pEquipmentSlot == EquipmentSlot.MAINHAND ? this.defaultModifiers : super.getDefaultAttributeModifiers(pEquipmentSlot);
+    }
+    @Override
+    public boolean isEnchantable(ItemStack stack) {
+        return false;
+    }
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack, net.minecraft.world.item.enchantment.Enchantment enchantment) {
+        return false;
+    }
+
+    @Override
+    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+        return false;
+    }
+
+
+}
+
+
+
