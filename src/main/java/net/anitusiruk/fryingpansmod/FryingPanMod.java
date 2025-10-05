@@ -1,8 +1,10 @@
 package net.anitusiruk.fryingpansmod;
+
 import com.mojang.logging.LogUtils;
+import net.anitusiruk.fryingpansmod.block.ModBlocks;
 import net.anitusiruk.fryingpansmod.entity.ModEntityType;
 import net.anitusiruk.fryingpansmod.item.ModItems;
-import net.minecraft.world.entity.EntityType;
+import net.anitusiruk.fryingpansmod.recipe.ModRecipes;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -11,60 +13,65 @@ import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.slf4j.Logger;
 
-// The value here should match an entry in the META-INF/mods.toml file
 @Mod(FryingPanMod.MOD_ID)
-public class FryingPanMod
-{
-    // Define mod id in a common place for everything to reference
+public class FryingPanMod {
     public static final String MOD_ID = "fryingpansmod";
-    // Directly reference a slf4j logger
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MOD_ID);
-    public FryingPanMod(FMLJavaModLoadingContext context)
-    {
-        IEventBus modEventBus = context.getModEventBus();
 
-        ModEntityType.register(modEventBus);
+    public FryingPanMod() {
+        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+
         ModItems.register(modEventBus);
-        // Register the commonSetup method for modloading
+        ModBlocks.register(modEventBus);
+        ModEntityType.register(modEventBus);
+        ModRecipes.register(modEventBus);
+
+
         modEventBus.addListener(this::commonSetup);
-        // Register ourselves for server and other game events we are interested in
-        MinecraftForge.EVENT_BUS.register(this);
         modEventBus.addListener(this::addCreative);
+
+        MinecraftForge.EVENT_BUS.register(this);
+
+        LOGGER.info("{} constructor complete, registries registered", MOD_ID);
     }
 
-    private void commonSetup(final FMLCommonSetupEvent event)
-    {
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        LOGGER.info("Common setup");
     }
 
-    private void addCreative(BuildCreativeModeTabContentsEvent event){
-        if(event.getTabKey()== CreativeModeTabs.INGREDIENTS){
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.TEMPERED_IRON);
+        }
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.FRYING_PAN);
+            event.accept(ModItems.HEAVY_PAN);
+            event.accept(ModItems.FLAME_PAN);
+            event.accept(ModItems.FROST_PAN);
+        }
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            event.accept(ModItems.COSMIC_PAN);
+        }
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.TEMPERED_IRON_BLOCK);
         }
     }
 
-    // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event)
-    {
+    public void onServerStarting(ServerStartingEvent event) {
+        LOGGER.info("Server starting");
     }
 
-    // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-    public static class ClientModEvents
-    {
+    public static class ClientModEvents {
         @SubscribeEvent
-        public static void onClientSetup(FMLClientSetupEvent event)
-        {
+        public static void onClientSetup(FMLClientSetupEvent event) {
+
         }
     }
 }

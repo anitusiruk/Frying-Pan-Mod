@@ -1,0 +1,12 @@
+{
+  "type": "fryingpansmod:heavy_pang",
+  "ingredient": {
+    "item": "minecraft:tuff"
+  },
+  "result": {
+    "item": "minecraft:cobblestone"
+  },
+
+  "show_notification": false,
+  "hidden": true
+}

@@ -1,0 +1,12 @@
+{
+  "type": "fryingpansmod:heavy_pan",
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "result": {
+    "item": "minecraft:gravel"
+  },
+
+  "show_notification": false,
+  "hidden": true
+}

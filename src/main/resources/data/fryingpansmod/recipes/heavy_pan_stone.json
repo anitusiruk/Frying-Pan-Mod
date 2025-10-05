@@ -1,0 +1,9 @@
+{
+  "type": "fryingpansmod:heavy_pan",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "result": {
+    "item": "minecraft:cobblestone"
+  }
+}

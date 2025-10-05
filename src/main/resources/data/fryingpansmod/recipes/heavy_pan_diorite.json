@@ -1,0 +1,12 @@
+{
+  "type": "fryingpansmod:heavy_pan",
+  "ingredient": {
+    "item": "minecraft:diorite"
+  },
+  "result": {
+    "item": "minecraft:cobblestone"
+  },
+
+  "show_notification": false,
+  "hidden": true
+}

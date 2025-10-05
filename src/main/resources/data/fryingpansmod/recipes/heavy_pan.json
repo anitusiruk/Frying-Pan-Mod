@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "fryingpansmod:frying_pan"
+    },
+    {
+      "item": "fryingpansmod:tempered_iron"
+    },
+    {
+      "item": "fryingpansmod:tempered_iron"
+    },
+    {
+      "item": "fryingpansmod:tempered_iron"
+    }
+
+  ],
+  "result": {
+    "item": "fryingpansmod:heavy_pan",
+    "count": 1
+  }
+}

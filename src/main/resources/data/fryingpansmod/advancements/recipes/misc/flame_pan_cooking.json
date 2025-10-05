@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "fryingpansmod:flame_pan_cooking"
+    ]
+  },
+  "criteria": {
+    "has_flame_pan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "item": "fryingpansmod:flame_pan" }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["has_flame_pan"]
+  ]
+}

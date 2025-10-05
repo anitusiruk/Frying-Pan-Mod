@@ -16,6 +16,11 @@ public class ModEntityType {
 
     public static final RegistryObject<EntityType<FryingPanProjectileEntity>> FRYING_PAN = ENTITIES.register("frying_pan",
             () -> EntityType.Builder.<FryingPanProjectileEntity>of(FryingPanProjectileEntity::new, MobCategory.MISC).sized(0.5F, 0.5f).clientTrackingRange(4).updateInterval(20).build(new ResourceLocation(FryingPanMod.MOD_ID, "frying_pan").toString()));
+    public static final RegistryObject<EntityType<FryingPanProjectileEntity>> COSMIC_PAN = ENTITIES.register("cosmic_pan",
+            () -> EntityType.Builder.<FryingPanProjectileEntity>of(FryingPanProjectileEntity::new, MobCategory.MISC).sized(5.0F, 5.0f).clientTrackingRange(4).updateInterval(20).build(new ResourceLocation(FryingPanMod.MOD_ID, "cosmic_pan").toString()));
+
+
+
 
     public static void register(IEventBus eventBus){
         ENTITIES.register(eventBus);

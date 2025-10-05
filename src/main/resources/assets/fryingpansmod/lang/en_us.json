@@ -1,4 +1,9 @@
 {
   "item.fryingpansmod.tempered_iron": "Tempered Iron",
   "item.fryingpansmod.frying_pan": "Frying Pan",
+  "item.fryingpansmod.heavy_pan": "Heavy Pan",
+  "item.fryingpansmod.flame_pan": "Flaming Pan",
+  "item.fryingpansmod.frost_pan": "Frost Pan",
+  "item.fryingpansmod.cosmic_pan": "Undying Pan of Cosmic Cataclysm",
+  "block.fryingpansmod.tempered_iron_block": "Block of Tempered Iron"
 }

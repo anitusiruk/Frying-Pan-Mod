@@ -17,6 +17,7 @@ import net.minecraft.world.entity.projectile.ThrownTrident;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -61,12 +62,38 @@ public class FryingPanRenderer extends EntityRenderer<FryingPanProjectileEntity>
             poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
         }
 
+        if(!entity.hasLanded()) {
+            float spin = (entity.tickCount + partialTicks) * (-20.0F);
+            poseStack.mulPose(Axis.ZP.rotationDegrees(spin));
+        }
+
         // optional scale tweak
         poseStack.scale(2.0F, 2.0F, 2.0F);
 
-        this.itemRenderer.renderStatic(entity.getPickupItem(),
-                ItemDisplayContext.GROUND, packedLight, OverlayTexture.NO_OVERLAY,
-                poseStack, buffer, entity.level(), 0);
+        ItemStack stack;
+        if ("heavy".equals(entity.getPanType())) {
+            stack = new ItemStack(ModItems.HEAVY_PAN.get());
+            poseStack.scale(1.4F, 1.4F, 1.4F);
+        }
+        else if("flame".equals(entity.getPanType())){
+            stack = new ItemStack(ModItems.FLAME_PAN.get());
+        }
+        else if("frost".equals(entity.getPanType())){
+            stack = new ItemStack(ModItems.FROST_PAN.get());
+        }
+        else if("cosmic".equals(entity.getPanType())){
+            stack = new ItemStack(ModItems.COSMIC_PAN.get());
+            poseStack.scale(15.0F, 15.0F, 15.0F);
+        }
+        else {
+            stack = new ItemStack(ModItems.FRYING_PAN.get());
+        }
+        if (!stack.isEmpty()) {
+            this.itemRenderer.renderStatic(stack,
+                    ItemDisplayContext.GROUND, packedLight, OverlayTexture.NO_OVERLAY,
+                    poseStack, buffer, entity.level(), 0);
+        }
+
 
         poseStack.popPose();
         super.render(entity, entityYaw, partialTicks, poseStack, buffer, packedLight);

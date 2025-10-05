@@ -13,5 +13,7 @@ public class ClientModEventSubscriber {
     @SubscribeEvent
     public static void onClientSetup(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(ModEntityType.FRYING_PAN.get(), FryingPanRenderer::new);
+        event.registerEntityRenderer(ModEntityType.COSMIC_PAN.get(), FryingPanRenderer::new);
+
     }
 }

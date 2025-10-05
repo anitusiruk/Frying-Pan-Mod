@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "fryingpansmod:tempered_iron"
+    }
+  },
+  "result": {
+    "item": "fryingpansmod:tempered_iron_block"
+  }
+}

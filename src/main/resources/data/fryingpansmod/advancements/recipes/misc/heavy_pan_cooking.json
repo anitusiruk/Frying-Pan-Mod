@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_heavy_pan": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "item": "fryingpansmod:heavy_pan" }]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "fryingpansmod:heavy_pan_stone"
+    ]
+  },
+  "requirements": [["has_heavy_pan"]]
+}

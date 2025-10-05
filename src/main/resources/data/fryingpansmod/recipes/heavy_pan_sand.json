@@ -1,0 +1,12 @@
+{
+  "type": "fryingpansmod:heavy_pan",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "result": {
+    "item": "minecraft:sand"
+  },
+
+  "show_notification": false,
+  "hidden": true
+}

@@ -1,0 +1,12 @@
+{
+  "type": "fryingpansmod:heavy_pan",
+  "ingredient": {
+    "item": "minecraft:granite"
+  },
+  "result": {
+    "item": "minecraft:cobblestone"
+  },
+
+  "show_notification": false,
+  "hidden": true
+}
